@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.4...v0.1.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* describe an unpublished third-party integration by role ([#121](https://github.com/jpe-cribl/cc-edge-codex-io/issues/121)) ([0b0b063](https://github.com/jpe-cribl/cc-edge-codex-io/commit/0b0b0631aad9e11b2520df204a6cc442fea23425))
+
 ## [0.1.4](https://github.com/dryvist/cc-edge-codex-io/compare/v0.1.3...v0.1.4) (2026-10-24)
 
 
