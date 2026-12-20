@@ -17,3 +17,10 @@ codex_history:
   description: Codex CLI prompt history. A single append-only history.jsonl
     file with one entry per submitted prompt, containing the originating
     session_id, a unix timestamp, and the raw prompt text.
+codex_quota_metrics:
+  sampleName: codex_quota_metrics.json
+  created: 1797700000000
+  size: 1092
+  numEvents: 2
+  description: Two Codex token_count events with primary rate-limit readings;
+    one has a null secondary window and one has a secondary reading.

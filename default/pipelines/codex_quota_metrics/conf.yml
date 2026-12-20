@@ -1,0 +1,71 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Publishes Codex CLI primary and optional secondary rate-limit readings as
+  gauges. Events without a primary used_percent reading are dropped.
+functions:
+  - id: drop
+    filter: >-
+      !(type==='event_msg' && payload && payload.type==='token_count' &&
+      payload.rate_limits && payload.rate_limits.primary &&
+      payload.rate_limits.primary.used_percent != null)
+    disabled: false
+    conf: {}
+  - id: eval
+    filter: "true"
+    disabled: false
+    conf:
+      add:
+        - name: quota_windows
+          value: >-
+            [{window:'primary',reading:payload.rate_limits.primary}].concat(
+              payload.rate_limits.secondary != null
+                ? [{window:'secondary',reading:payload.rate_limits.secondary}]
+                : []
+            )
+  - id: unroll
+    filter: "true"
+    disabled: false
+    conf:
+      srcExpr: quota_windows
+      dstField: quota_window
+  - id: eval
+    filter: "true"
+    disabled: false
+    conf:
+      add:
+        - name: executor
+          value: "'codex'"
+        - name: window
+          value: quota_window.window
+        - name: plan
+          value: payload.rate_limits.plan_type
+        - name: used_percent
+          value: quota_window.reading.used_percent
+        - name: window_seconds
+          value: quota_window.reading.window_minutes * 60
+        - name: reset_timestamp_seconds
+          value: quota_window.reading.resets_at
+  - id: publish_metrics
+    filter: "true"
+    disabled: false
+    conf:
+      overwrite: false
+      dimensions:
+        - executor
+        - window
+        - plan
+      removeMetrics: []
+      removeDimensions: []
+      fields:
+        - metricType: gauge
+          inFieldName: used_percent
+          outFieldExpr: "'agent_quota_used_percent'"
+        - metricType: gauge
+          inFieldName: window_seconds
+          outFieldExpr: "'agent_quota_window_seconds'"
+        - metricType: gauge
+          inFieldName: reset_timestamp_seconds
+          outFieldExpr: "'agent_quota_reset_timestamp_seconds'"

@@ -29,15 +29,13 @@ export CODEX_HOME="$HOME/.codex"
 ## Architecture
 
 ```text
-Codex CLI ──writes──> $CODEX_HOME/sessions/YYYY/MM/DD/rollout-<ts>-<uuid>.jsonl
-    |                                   |
-    |                        Cribl Edge (file monitor)
-    |                                   |
-    └──writes──> $CODEX_HOME/history.jsonl
-                                        |
-                             Cribl Edge (file monitor)
-                                        |
-                             Cribl HTTP --> Cribl Stream Worker Group
+Codex CLI
+  ├──writes──> $CODEX_HOME/sessions/YYYY/MM/DD/rollout-<ts>-<uuid>.jsonl ─┐
+  └──writes──> $CODEX_HOME/history.jsonl                                 │
+                                                                         v
+                                                              Cribl Edge (file monitor)
+                                                               ├── Cribl HTTP --> Cribl Stream Worker Group
+                                                               └── quota readings --> Prometheus remote write
 ```
 
 ## Data Sources
@@ -85,11 +83,16 @@ Use this data for:
 - `codex_sessions` — stamps `sourcetype: codex:cli:session`, `index: codex`,
   and OpenTelemetry-AI `llm.*` semantic-convention fields on every session
   transcript event (`datatype` already arrives via input metadata)
+- `codex_quota_metrics` — publishes primary and optional secondary Codex rate
+  limit readings as `agent_quota_used_percent`,
+  `agent_quota_window_seconds`, and
+  `agent_quota_reset_timestamp_seconds` gauges, labeled with `executor`,
+  `window`, and `plan`; events without a primary reading are dropped
 - `codex_history` — stamps `sourcetype: codex:cli:history`, `index: codex`,
   and `llm.agent.name` on every history event
 
-Neither pipeline is named `main`; both feed a `__group` output per this
-pack family's validator rules.
+Neither `codex_sessions` nor `codex_history` is named `main`; both feed a
+`__group` output per this pack family's validator rules.
 
 ## Installation
 
@@ -100,9 +103,11 @@ and route the pack's outputs to your Stream worker group.
 
 ## Usage
 
-Point Cribl Edge at a fleet with `CODEX_HOME` exported (see above), enable
-the pack's inputs, and events start flowing to the `codex_sessions` and
-`codex_history` pipelines automatically.
+Point Cribl Edge at a fleet with `CODEX_HOME` exported (see above) and enable
+the pack's inputs. Events flow to the `codex_sessions` and `codex_history`
+pipelines automatically. A worker-level input can also connect
+`codex_quota_metrics` to a Prometheus remote-write output for rate-limit
+readings.
 
 ## Development
 
