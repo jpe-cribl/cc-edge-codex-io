@@ -1,0 +1,48 @@
+[
+  {
+    "timestamp": "2026-12-19T12:00:00.000Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "token_count",
+      "info": {},
+      "rate_limits": {
+        "limit_id": "codex",
+        "limit_name": null,
+        "primary": {
+          "used_percent": 8.0,
+          "window_minutes": 10080,
+          "resets_at": 1798321755
+        },
+        "secondary": null,
+        "credits": {},
+        "plan_type": "prolite",
+        "rate_limit_reached_type": null
+      }
+    }
+  },
+  {
+    "timestamp": "2026-12-19T12:05:00.000Z",
+    "type": "event_msg",
+    "payload": {
+      "type": "token_count",
+      "info": {},
+      "rate_limits": {
+        "limit_id": "codex",
+        "limit_name": null,
+        "primary": {
+          "used_percent": 12.5,
+          "window_minutes": 10080,
+          "resets_at": 1798321755
+        },
+        "secondary": {
+          "used_percent": 32.5,
+          "window_minutes": 300,
+          "resets_at": 1797701800
+        },
+        "credits": {},
+        "plan_type": "prolite",
+        "rate_limit_reached_type": null
+      }
+    }
+  }
+]
