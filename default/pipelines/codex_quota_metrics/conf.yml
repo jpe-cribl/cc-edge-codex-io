@@ -52,25 +52,20 @@ functions:
     filter: "true"
     disabled: false
     conf:
-      metrics:
-        - name: agent_quota_used_percent
-          type: gauge
-          value: used_percent
-          dimensions:
-            - executor
-            - window
-            - plan
-        - name: agent_quota_window_seconds
-          type: gauge
-          value: window_seconds
-          dimensions:
-            - executor
-            - window
-            - plan
-        - name: agent_quota_reset_timestamp_seconds
-          type: gauge
-          value: reset_timestamp_seconds
-          dimensions:
-            - executor
-            - window
-            - plan
+      overwrite: false
+      dimensions:
+        - executor
+        - window
+        - plan
+      removeMetrics: []
+      removeDimensions: []
+      fields:
+        - metricType: gauge
+          inFieldName: used_percent
+          outFieldExpr: "'agent_quota_used_percent'"
+        - metricType: gauge
+          inFieldName: window_seconds
+          outFieldExpr: "'agent_quota_window_seconds'"
+        - metricType: gauge
+          inFieldName: reset_timestamp_seconds
+          outFieldExpr: "'agent_quota_reset_timestamp_seconds'"
