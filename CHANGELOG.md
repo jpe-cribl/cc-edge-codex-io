@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.8](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.7...v0.1.8) (2026-12-20)
+
+
+### Bug Fixes
+
+* **pipelines:** parse raw Codex JSONL before reading quota fields ([#130](https://github.com/jpe-cribl/cc-edge-codex-io/issues/130)) ([23c81f7](https://github.com/jpe-cribl/cc-edge-codex-io/commit/23c81f7e50ecf53511a40ea9a2285f17f734ff10))
+
 ## [0.1.7](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.6...v0.1.7) (2026-12-20)
 
 
