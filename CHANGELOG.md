@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.5...v0.1.6) (2026-12-20)
+
+
+### Features
+
+* **pipelines:** publish Codex rate-limit readings as quota gauges ([#125](https://github.com/jpe-cribl/cc-edge-codex-io/issues/125)) ([546eb34](https://github.com/jpe-cribl/cc-edge-codex-io/commit/546eb3411db6f61f15ec62d5cdf656c6f3fa8c04))
+
 ## [0.1.5](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.4...v0.1.5) (2026-12-07)
 
 
