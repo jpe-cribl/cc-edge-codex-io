@@ -83,8 +83,8 @@ Use this data for:
 - `codex_sessions` — stamps `sourcetype: codex:cli:session`, `index: codex`,
   and OpenTelemetry-AI `llm.*` semantic-convention fields on every session
   transcript event (`datatype` already arrives via input metadata)
-- `codex_quota_metrics` — publishes primary and optional secondary Codex rate
-  limit readings as `agent_quota_used_percent`,
+- `codex_quota_metrics` — parses raw Codex JSONL input and publishes primary
+  and optional secondary rate-limit readings as `agent_quota_used_percent`,
   `agent_quota_window_seconds`, and
   `agent_quota_reset_timestamp_seconds` gauges, labeled with `executor`,
   `window`, and `plan`; events without a primary reading are dropped

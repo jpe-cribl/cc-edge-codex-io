@@ -3,9 +3,19 @@ streamtags: []
 groups: {}
 asyncFuncTimeout: 1000
 description: >-
-  Publishes Codex CLI primary and optional secondary rate-limit readings as
-  gauges. Events without a primary used_percent reading are dropped.
+  Parses each raw Codex CLI JSONL line, then publishes primary and optional
+  secondary rate-limit readings as gauges. Events without a primary
+  used_percent reading are dropped.
 functions:
+  - id: serde
+    filter: >-
+      type === undefined && typeof _raw === 'string' &&
+      _raw.includes('"rate_limits"')
+    disabled: false
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
   - id: drop
     filter: >-
       !(type==='event_msg' && payload && payload.type==='token_count' &&

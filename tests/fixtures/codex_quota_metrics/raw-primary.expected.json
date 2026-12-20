@@ -1,0 +1,12 @@
+[
+  {
+    "sourcetype": "codex:cli:session",
+    "index": "codex",
+    "used_percent": 19,
+    "window_seconds": 604800,
+    "reset_timestamp_seconds": 1798321755,
+    "executor": "codex",
+    "window": "primary",
+    "plan": "prolite"
+  }
+]
