@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.7](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.6...v0.1.7) (2026-12-20)
+
+
+### Bug Fixes
+
+* **pipelines:** publish the Codex quota gauges with the Cribl Publish Metrics fields ([#128](https://github.com/jpe-cribl/cc-edge-codex-io/issues/128)) ([b70086f](https://github.com/jpe-cribl/cc-edge-codex-io/commit/b70086f4d25448e5c7776acd8c2f255ce3fb7850))
+
 ## [0.1.6](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.5...v0.1.6) (2026-12-20)
 
 
