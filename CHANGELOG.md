@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.9](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.8...v0.1.9) (2026-12-23)
+
+
+### Features
+
+* **agent:** qwen-code-local run j-75661f8b2ea13dee ([8189684](https://github.com/jpe-cribl/cc-edge-codex-io/commit/81896843f4402dfe7fd26ead35f2826b4982d67e))
+
+
+### Bug Fixes
+
+* **hooks:** run biome from the repo root so it checks all staged files ([#132](https://github.com/jpe-cribl/cc-edge-codex-io/issues/132)) ([8189684](https://github.com/jpe-cribl/cc-edge-codex-io/commit/81896843f4402dfe7fd26ead35f2826b4982d67e))
+
 ## [0.1.8](https://github.com/jpe-cribl/cc-edge-codex-io/compare/v0.1.7...v0.1.8) (2026-12-20)
 
 
